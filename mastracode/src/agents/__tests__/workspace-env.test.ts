@@ -17,12 +17,18 @@ const originalEnv = { ...process.env };
 
 function createRequestContext(projectPath: string) {
   const requestContext = new RequestContext();
-  requestContext.set('harness', {
+  const getState = () => ({
+    projectPath,
+    sandboxAllowedPaths: [],
+  });
+  requestContext.set('controller', {
     modeId: 'build',
-    getState: () => ({
-      projectPath,
-      sandboxAllowedPaths: [],
-    }),
+    getState,
+    session: {
+      state: {
+        get: getState,
+      },
+    },
   });
   return requestContext;
 }

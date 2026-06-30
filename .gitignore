@@ -18,6 +18,10 @@ test-outputs/
 
 .env
 .env.local
+
+# Local contribution analysis files
+analyze-*.md
+tracking.md
 .env.*.local
 
 **/tsconfig.tsbuildinfo
@@ -70,3 +74,8 @@ om-reflector-fixture.json
 .notion
 .dev/lima
 .mastracode/
+.tmp-mc-e2e-vitest/
+
+# OSS contribution analysis files
+analyze-*.md
+tracking.md
