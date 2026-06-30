@@ -496,6 +496,9 @@ export class SchemaCompatLayer {
                     // @ts-expect-error - fix later
                     constraints.push(`input must match this regex ${check._zod.def.pattern}`);
                     break;
+                  default:
+                    newChecks.push(check);
+                    break;
                 }
               }
               break;
