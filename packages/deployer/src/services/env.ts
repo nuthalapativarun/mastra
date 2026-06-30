@@ -44,7 +44,7 @@ export class FileEnvService extends EnvService {
   }): Promise<string> {
     const regex = new RegExp(`^${key}=.*$`, 'm');
     if (data.match(regex)) {
-      data = data.replace(regex, `${key}=${value}`);
+      data = data.replace(regex, () => `${key}=${value}`);
     } else {
       data += `\n${key}=${value}`;
     }
